@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noodles — Untangle your AI stack</title>
+<meta name="description" content="A local-first LLM runtime: unified API, retry &amp; fallback with circuit breakers, local rate limits &amp; budgets, SQLite observability, and a read-only AI agent that explains your own telemetry.">
+<link rel="stylesheet" href="static/modernist.css">
+<link rel="stylesheet" href="static/landing.css?v=30">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#" data-goto-slide="0" aria-label="Go to the Noodles home page" style="display:inline-flex;align-items:center;gap:12px">
+    <span class="nav-brand-lockup">
+      <svg class="brand-logo nav-animated-logo" viewBox="0 0 520 150" role="img" aria-label="Noodles">
+        <g fill="none" stroke="#df0808" stroke-linecap="round" stroke-linejoin="round">
+          <path class="logo-noodle-main" d="M22 89V44c0-21 12-32 27-32 14 0 22 10 29 26l25 57c7 16 17 24 31 24 18 0 28-12 28-31V58" stroke-width="10"/>
+          <path class="logo-noodle-main logo-noodle-main-back" d="M37 101V51c0-13 5-21 13-21 7 0 11 6 16 17l24 55c9 21 24 32 44 32 28 0 45-18 45-46V55" stroke-width="8"/>
+          <path class="logo-chopsticks" d="M148 51l72-20M149 42l68-19" stroke-width="6"/>
+          <path class="logo-noodle-wrap wrap-one" d="M153 42c7 13 7 47 1 72" stroke-width="5"/>
+          <path class="logo-noodle-wrap wrap-two" d="M163 39c7 14 8 53 1 79" stroke-width="5"/>
+          <path class="logo-noodle-wrap wrap-three" d="M173 36c8 17 10 64 2 88" stroke-width="5"/>
+        </g>
+        <text x="202" y="112" fill="#171717" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="500" letter-spacing="-5">oodles</text>
+      </svg>
+      <span class="nav-brand-tagline" aria-hidden="true"><i></i><span><b>Untangle</b> your <b>AI</b> stack</span><i></i></span>
+    </span>
+    <span class="tag tag-outline beta-tag">Beta</span>
+  </a>
+  <div class="links">
+    <a href="#" data-goto-slide="1">Platform</a>
+    <a href="#" data-goto-slide="2">Runtime agent</a>
+    <a href="#" data-goto-slide="3">Observability</a>
+    <a href="#" data-goto-slide="4">Roadmap</a>
+  </div>
+  <div class="auth-row" style="display:flex;gap:12px;align-items:center">
+    <a class="btn btn-primary" href="#" data-goto-slide="5" data-track="get_started_click">Get started <span aria-hidden="true">→</span></a>
+  </div>
+</nav>
+
+<div class="slideshow">
+  <div class="slide-viewport" id="slide-viewport">
+    <div class="slide-track" id="slide-track">
+
+      <!-- Slide 0 — Hero -->
+      <div class="slide" data-slide-index="0">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="hero">
+            <div>
+              <p class="hero-eyebrow"><span></span> LLM gateway &amp; AI agent platform</p>
+              <h1 class="display"><span class="line">Untangle</span><span class="line">your <em>AI</em> stack</span></h1>
+              <p class="sub">One intelligent gateway. Smarter routing, lower costs, stronger security, real-time insights.</p>
+              <div class="row">
+                <a class="btn btn-primary" href="#" data-goto-slide="5" data-track="get_started_click">Get started <span aria-hidden="true">→</span></a>
+                <a class="btn btn-secondary" href="#" data-goto-slide="4">View roadmap <span aria-hidden="true">→</span></a>
+              </div>
+              <p class="beta-note">LLM Gateway is in beta — unified routing, retry &amp; fallback with circuit breakers, local rate limits &amp; budgets, and cost visibility are live today. The AI Runtime Agent ships read-only, with more capabilities shipping every week.</p>
+            </div>
+            <div class="bowl-hero" aria-label="A bowl of noodles connected to leading AI providers">
+              <img src="static/noodles-bowl-hero-original.png" alt="Red Noodles ramen bowl connected to GPT-4o, Gemini, Claude, Llama, Mistral, and other AI models">
+              <svg class="steam" viewBox="0 0 300 320" aria-hidden="true">
+                <defs>
+                  <filter id="steam-turb" x="-50%" y="-50%" width="200%" height="200%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="7" result="noise">
+                      <animate attributeName="baseFrequency" values="0.012 0.045;0.016 0.038;0.012 0.045" dur="9s" repeatCount="indefinite"/>
+                    </feTurbulence>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="2.1"/>
+                  </filter>
+                  <filter id="steam-turb-soft" x="-50%" y="-50%" width="200%" height="200%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.05" numOctaves="2" seed="21" result="noise2">
+                      <animate attributeName="baseFrequency" values="0.01 0.05;0.014 0.04;0.01 0.05" dur="11s" repeatCount="indefinite"/>
+                    </feTurbulence>
+                    <feDisplacementMap in="SourceGraphic" in2="noise2" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="3.4"/>
+                  </filter>
+                </defs>
+                <g class="steam-moving">
+                  <path class="natural-wisp wisp-a" filter="url(#steam-turb)" d="M90 316 C70 285 118 255 100 220 C86 194 122 168 112 132"/>
+                  <path class="natural-wisp wisp-b" filter="url(#steam-turb-soft)" d="M124 318 C102 282 156 248 132 208 C114 178 158 146 142 100"/>
+                  <path class="natural-wisp wisp-c" filter="url(#steam-turb)" d="M163 317 C141 280 195 246 170 204 C150 172 197 140 180 90"/>
+                  <path class="natural-wisp wisp-d" filter="url(#steam-turb-soft)" d="M199 316 C179 283 227 251 206 214 C190 186 228 156 214 112"/>
+                  <path class="natural-wisp wisp-e" filter="url(#steam-turb)" d="M230 314 C212 282 254 252 234 216 C218 190 252 162 240 122"/>
+                </g>
+              </svg>
+            </div>
+            <svg class="hero-visual legacy-hero-visual" viewBox="0 0 520 300" role="img" aria-label="Diagram: a request from your app is routed by LLM Gateway to OpenAI, Claude, or Gemini and back">
+              <path id="rl-p1" class="hv-path" d="M256,150 C340,150 340,58 452,58"></path>
+              <path id="rl-p2" class="hv-path" d="M256,150 C340,150 340,150 452,150"></path>
+              <path id="rl-p3" class="hv-path" d="M256,150 C340,150 340,242 452,242"></path>
+              <line x1="48" y1="150" x2="204" y2="150" class="hv-path"></line>
+
+              <circle cx="30" cy="150" r="18" class="hv-node"></circle>
+              <text x="30" y="186" text-anchor="middle" class="hv-label">your app</text>
+
+              <circle class="hv-ring" cx="230" cy="150" r="26"></circle>
+              <circle cx="230" cy="150" r="26" class="hv-node hv-gateway"></circle>
+              <text x="230" y="155" text-anchor="middle" class="hv-gateway-label" style="font-size:9.5px">Gateway</text>
+
+              <circle cx="470" cy="58" r="16" class="hv-node hv-node-provider" style="animation-delay:0s"></circle>
+              <text x="470" y="34" text-anchor="middle" class="hv-label">OpenAI</text>
+              <circle cx="470" cy="150" r="16" class="hv-node hv-node-provider" style="animation-delay:.7s"></circle>
+              <text x="470" y="126" text-anchor="middle" class="hv-label">Claude</text>
+              <circle cx="470" cy="242" r="16" class="hv-node hv-node-provider" style="animation-delay:1.4s"></circle>
+              <text x="470" y="286" text-anchor="middle" class="hv-label">Gemini</text>
+
+              <circle r="5" fill="var(--color-text)">
+                <animateMotion dur="1.4s" repeatCount="indefinite" path="M48,150 L204,150"></animateMotion>
+              </circle>
+
+              <circle r="5" fill="var(--color-accent)">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#rl-p1"></mpath></animateMotion>
+              </circle>
+              <circle r="5" fill="var(--color-accent)">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin=".7s"><mpath href="#rl-p2"></mpath></animateMotion>
+              </circle>
+              <circle r="5" fill="var(--color-accent)">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin="1.4s"><mpath href="#rl-p3"></mpath></animateMotion>
+              </circle>
+              <circle r="3" fill="var(--color-accent)" opacity=".5">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin="0.2s"><mpath href="#rl-p1"></mpath></animateMotion>
+              </circle>
+              <circle r="3" fill="var(--color-accent)" opacity=".5">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin="0.9s"><mpath href="#rl-p2"></mpath></animateMotion>
+              </circle>
+              <circle r="3" fill="var(--color-accent)" opacity=".5">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin="1.6s"><mpath href="#rl-p3"></mpath></animateMotion>
+              </circle>
+            </svg>
+            <div class="hv-callouts">
+              <span class="hv-callout" style="--rl-delay:0s">Health-aware routing</span>
+              <span class="hv-callout" style="--rl-delay:.8s">Auto fallback</span>
+              <span class="hv-callout" style="--rl-delay:1.6s">Circuit breaker</span>
+            </div>
+          </section>
+          <section class="hero-features" aria-label="Platform highlights">
+            <article><span class="feature-icon">⌘</span><div><strong>Smart Routing</strong><p>Route requests to the best model for cost, quality, and reliability.</p></div></article>
+            <article><span class="feature-icon">◇</span><div><strong>Enterprise Ready</strong><p>Built-in security, auth, rate limiting, and compliance.</p></div></article>
+            <article><span class="feature-icon">◴</span><div><strong>Optimize Cost</strong><p>Automated model selection, caching, and batching.</p></div></article>
+            <article><span class="feature-icon">◎</span><div><strong>AI Agents</strong><p>Runtime agents that act, reason, and get work done.</p></div></article>
+            <article><span class="feature-icon">▥</span><div><strong>Observe Everything</strong><p>Real-time analytics, logs, traces, and cost insights.</p></div></article>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- Slide 1 — Platform / request flow -->
+      <div class="slide" data-slide-index="1">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="flow-wrap" id="platform">
+            <svg class="rq-noodle-bg" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
+              <g class="rq-noodle-motion">
+              <g class="rq-noodle-bundle">
+                <path d="M1094 212 C1182 230 1184 313 1125 365 C1058 424 957 386 875 432 C794 478 723 553 617 535 C514 518 442 469 370 515 C290 561 140 586 18 592"/>
+                <path d="M1094 212 C1170 240 1170 315 1112 358 C1048 407 951 379 867 423 C781 468 713 541 610 523 C507 506 435 457 362 502 C279 550 133 580 18 592"/>
+                <path id="rq-noodle-route" d="M1094 212 C1158 250 1156 317 1099 351 C1038 390 945 372 859 414 C768 458 703 529 603 511 C500 494 428 445 354 489 C268 539 126 574 18 592"/>
+                <path d="M1094 212 C1146 260 1142 319 1086 344 C1028 374 939 365 851 405 C755 448 693 517 596 499 C493 482 421 433 346 476 C257 528 119 568 18 592"/>
+                <path d="M1094 212 C1134 270 1128 321 1073 337 C1018 357 933 358 843 396 C742 438 683 505 589 487 C486 470 414 421 338 463 C246 517 112 562 18 592"/>
+              </g>
+              <g class="rq-noodle-ends">
+                <circle cx="1094" cy="212" r="5"/>
+                <circle cx="18" cy="592" r="5"/>
+              </g>
+              <circle class="rq-noodle-pulse" r="5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rq-noodle-route"/></animateMotion></circle>
+              <circle class="rq-noodle-pulse rq-noodle-pulse-soft" r="3"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#rq-noodle-route"/></animateMotion></circle>
+              </g>
+            </svg>
+            <div class="rq-layout">
+              <div class="rq-copy">
+                <span class="kicker">What happens to a request</span>
+                <h2 class="rq-title">One call in.<br><span class="accent">Everything protected.</span></h2>
+                <p class="f-copy">Rate limiting, retry, and fallback on every request, cost tracked inline, and a runtime agent reading everything the gateway logs.</p>
+                <div class="row">
+                  <a class="btn btn-primary" href="#" data-goto-slide="5" data-track="get_started_click">Get started <span aria-hidden="true">→</span></a>
+                  <a class="btn btn-secondary" href="https://github.com/Supriyas-git/Noodles#readme" data-track="docs_click">Read docs <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="rq-diagram">
+                <div class="rq-node rq-app">
+                  <span class="rq-node-label">Your app</span>
+                  <span class="rq-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 12l5 8"></path><path d="M16 4l5 8-5 8"></path></svg></span>
+                  <span class="rq-node-desc">Send a request to the gateway</span>
+                </div>
+                <div class="rq-connector"></div>
+                <div class="rq-gateway">
+                  <span class="rq-gateway-badge">✦ Runtime Agent</span>
+                  <svg class="rq-gateway-logo" viewBox="0 0 235 150" aria-hidden="true"><g fill="none" stroke="#df0808" stroke-linecap="round" stroke-linejoin="round"><path d="M22 89V44c0-21 12-32 27-32 14 0 22 10 29 26l25 57c7 16 17 24 31 24 18 0 28-12 28-31V58" stroke-width="10"></path><path d="M37 101V51c0-13 5-21 13-21 7 0 11 6 16 17l24 55c9 21 24 32 44 32 28 0 45-18 45-46V55" stroke-width="8"></path></g></svg>
+                  <div class="rq-verbs">
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.3 10.7l7.4-4.4"></path><path d="M8.3 13.3l7.4 4.4"></path></svg></span>Route</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path></svg></span>Protect</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15 6.7L3 16"></path><path d="M3 12a9 9 0 0115-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M3 21v-5h5"></path></svg></span>Retry</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M16.5 6.5c0-1.7-2-2.5-4.5-2.5s-4.5 1-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1-4.5-2.7"></path></svg></span>Optimize</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M12 20V4"></path><path d="M20 20v-7"></path></svg></span>Observe</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.7L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.3z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg></span>Explain</div>
+                  </div>
+                </div>
+                <div class="rq-connector"></div>
+                <div class="rq-node rq-models">
+                  <span class="rq-node-label">Any model</span>
+                  <ul class="rq-model-list"><li>OpenAI</li><li>Claude</li><li>Gemini</li></ul>
+                  <span class="rq-model-more">…and more</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rq-caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path></svg>Rate limits, retries, fallback, and cost tracking on every request.</div>
+
+            <div class="rq-agent-banner">
+              <div class="rq-agent-head">
+                <span class="rq-agent-kicker">✦ Runtime Agent</span>
+                <h3>Watches every request, explains what happened</h3>
+                <p>Every tap above is something you can ask about — cost, failures, latency, rate limits — answered from your own local activity.</p>
+              </div>
+              <div class="rq-agent-grid">
+                <div class="rq-agent-item">
+                  <span class="rq-agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2 2-2.5 3.5"></path><path d="M12 17h.01"></path></svg></span>
+                  <h4>Failure explanations</h4>
+                  <p>Why you're seeing errors or fallbacks, and what's likely causing it.</p>
+                </div>
+                <div class="rq-agent-item">
+                  <span class="rq-agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>
+                  <h4>Cost explanations</h4>
+                  <p>Why spend changed, broken down by provider, model, and workload.</p>
+                </div>
+                <div class="rq-agent-item">
+                  <span class="rq-agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
+                  <h4>Latency insights</h4>
+                  <p>Which provider is slow, and since when.</p>
+                </div>
+                <div class="rq-agent-item">
+                  <span class="rq-agent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.7L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.3z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg></span>
+                  <h4>Recommendations</h4>
+                  <p>Concrete suggestions you review and apply yourself — never changed automatically.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rq-benefits">
+              <div class="rq-benefit">
+                <span class="rq-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3-1-3 1c-1-1-2-3-2-5 0-4 2-8 5-10z"></path><path d="M9 15l-3 3 1 3 3-1"></path><path d="M15 15l3 3-1 3-3-1"></path></svg></span>
+                <h4>Ship faster</h4>
+                <p>One integration. Every model.</p>
+              </div>
+              <div class="rq-benefit">
+                <span class="rq-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+                <h4>Stay protected</h4>
+                <p>Built-in guardrails, quotas, and rate limits.</p>
+              </div>
+              <div class="rq-benefit">
+                <span class="rq-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M16.5 6.5c0-1.7-2-2.5-4.5-2.5s-4.5 1-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1-4.5-2.7"></path></svg></span>
+                <h4>Control costs</h4>
+                <p>Smart routing and cost tracking control spend.</p>
+              </div>
+              <div class="rq-benefit">
+                <span class="rq-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+                <h4>Get visibility</h4>
+                <p>Logs, metrics, and traces in one place.</p>
+              </div>
+              <div class="rq-benefit">
+                <span class="rq-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.7L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.3z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg></span>
+                <h4>Improve constantly</h4>
+                <p>AI-powered insights and recommendations.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 — Runtime agent -->
+      <div class="slide" data-slide-index="2">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="agent-highlight" id="agent">
+            <div class="ag-layout">
+              <div class="ag-copy">
+                <span class="kicker">Noodles Agent</span>
+                <h2 class="ag-title">AI agent.<br><span class="accent">Working for you.</span></h2>
+                <p class="f-copy">The runtime agent watches your gateway, understands what's happening, and guides you with clear recommendations.</p>
+                <div class="ag-callout">
+                  <span class="ag-callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg></span>
+                  <div>
+                    <p class="ag-callout-title">Read-only in Beta</p>
+                    <p class="ag-callout-desc">The agent explains and recommends. You stay in control.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ag-scene">
+                <svg class="ag-noodle-links" viewBox="0 0 500 390" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="noodle-link n1" d="M174 158 C147 150 150 126 134 104 C117 81 95 69 72 56"/>
+                  <path class="noodle-link n2" d="M211 123 C199 102 223 91 237 74 C247 62 248 48 250 37"/>
+                  <path class="noodle-link n3" d="M326 158 C353 149 350 126 366 104 C383 81 404 69 427 56"/>
+                  <path class="noodle-link n4" d="M160 207 C143 213 144 230 123 228 C102 226 86 215 62 210"/>
+                  <path class="noodle-link n5" d="M340 207 C357 213 356 230 377 228 C398 226 419 215 444 210"/>
+                  <path class="noodle-loop loop-left" d="M154 177 C132 168 126 194 146 201 C164 207 171 184 154 177Z"/>
+                  <path class="noodle-loop loop-right" d="M346 177 C368 168 374 194 354 201 C336 207 329 184 346 177Z"/>
+                  <circle cx="72" cy="56" r="4"/><circle cx="250" cy="37" r="4"/><circle cx="427" cy="56" r="4"/><circle cx="62" cy="210" r="4"/><circle cx="444" cy="210" r="4"/>
+                </svg>
+                <span class="ag-bubble" style="left:0;top:0">↗ High latency detected</span>
+                <span class="ag-bubble" style="left:50%;top:-14px;transform:translateX(-50%)">$ Cost rising</span>
+                <span class="ag-bubble" style="right:0;top:0">↻ Fallbacks increasing</span>
+                <span class="ag-bubble" style="left:0;top:180px">⚠ 429s from Gemini</span>
+                <span class="ag-bubble" style="right:0;top:180px">▤ Token usage spiking</span>
+                <img class="agent-mascot-image agent-mascot-small" src="static/noodles-agent-mascot-small.png" alt="Small round Noodles Agent mascot saying I'm on it">
+              </div>
+
+              <div class="ag-flow">
+                <div class="ag-flow-item">
+                  <span class="ag-flow-icon ag-flow-red">👁</span>
+                  <div><p class="ag-flow-title ag-flow-title-red">Noticed</p><p class="ag-flow-desc">Gemini's fallback rate rose sharply after repeated 429s.</p></div>
+                </div>
+                <div class="ag-flow-item">
+                  <span class="ag-flow-icon ag-flow-purple">🔍</span>
+                  <div><p class="ag-flow-title ag-flow-title-purple">Explained</p><p class="ag-flow-desc">Gemini hit rate limits and couldn't handle the traffic for this workload.</p></div>
+                </div>
+                <div class="ag-flow-item">
+                  <span class="ag-flow-icon ag-flow-green">💡</span>
+                  <div><p class="ag-flow-title ag-flow-title-green">Recommended</p><p class="ag-flow-desc">Review the rate limit, or add a third fallback provider for this workload.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ag-questions">
+              <div class="ag-question">
+                <span class="ag-q-icon ag-q-icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2 2-2.5 3.5"></path><path d="M12 17h.01"></path></svg></span>
+                <div class="ag-q-body"><p class="ag-q-title">Why did this fail?</p><p class="ag-q-desc">Get a clear answer in seconds.</p></div>
+                <span class="ag-q-arrow ag-q-arrow-red">→</span>
+              </div>
+              <div class="ag-question">
+                <span class="ag-q-icon ag-q-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>
+                <div class="ag-q-body"><p class="ag-q-title">Why did cost increase?</p><p class="ag-q-desc">See what drove the change.</p></div>
+                <span class="ag-q-arrow ag-q-arrow-purple">→</span>
+              </div>
+              <div class="ag-question">
+                <span class="ag-q-icon ag-q-icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1112 3v9z"></path></svg></span>
+                <div class="ag-q-body"><p class="ag-q-title">Where are my tokens going?</p><p class="ag-q-desc">Find the biggest token consumers.</p></div>
+                <span class="ag-q-arrow ag-q-arrow-amber">→</span>
+              </div>
+              <div class="ag-question">
+                <span class="ag-q-icon ag-q-icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
+                <div class="ag-q-body"><p class="ag-q-title">Which provider is slow?</p><p class="ag-q-desc">Spot latency issues instantly.</p></div>
+                <span class="ag-q-arrow ag-q-arrow-green">→</span>
+              </div>
+            </div>
+
+            <div class="ag-benefits">
+              <div class="ag-benefit"><span class="ag-benefit-icon">🔭</span><p class="ag-benefit-title">Always watching</p><p class="ag-benefit-desc">Continuously monitors your gateway 24×7 so you can relax.</p></div>
+              <div class="ag-benefit"><span class="ag-benefit-icon">🧩</span><p class="ag-benefit-title">Understands context</p><p class="ag-benefit-desc">Connects the dots across signals to see the full picture.</p></div>
+              <div class="ag-benefit"><span class="ag-benefit-icon">🎯</span><p class="ag-benefit-title">Cuts through noise</p><p class="ag-benefit-desc">Focuses on what matters and ignores the rest.</p></div>
+              <div class="ag-benefit"><span class="ag-benefit-icon">🪧</span><p class="ag-benefit-title">Guides with clarity</p><p class="ag-benefit-desc">Turns complex alerts into simple, actionable steps.</p></div>
+              <div class="ag-benefit"><span class="ag-benefit-icon">💗</span><p class="ag-benefit-title">You stay in control</p><p class="ag-benefit-desc">Read-only agent in Beta. You decide what to do.</p></div>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 — Local observability -->
+      <div class="slide" data-slide-index="3">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="dash-wrap" id="observability">
+            <div class="observability-v3">
+              <div class="ob3-top">
+                <div class="ob3-copy">
+                  <span class="kicker">Observability</span>
+                  <h2>Every request.<br>Every detail.<br><span>Powered by Noodles.</span></h2>
+                  <p>Noodles gives you complete visibility into your gateway &mdash; from performance to cost and errors. Built for developers. Made for clarity.</p>
+                  <div class="ob3-privacy">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.7-3.1 7.2-7 9-3.9-1.8-7-4.3-7-9V6l7-3z"/><path d="M9.5 12l1.7 1.7 3.7-4"/></svg>
+                    <strong>100% local</strong><i></i><span>Your data never leaves your machine</span>
+                  </div>
+                </div>
+
+                <div class="ob3-stage">
+                  <div class="ob3-board">
+                    <div class="ob3-board-metrics">
+                      <article class="ob3-metric purple"><small>Latency</small><strong>340ms</strong><svg viewBox="0 0 100 28"><polyline points="0,23 12,22 22,16 34,21 45,15 57,22 68,13 78,16 88,7 96,10 100,2"/></svg></article>
+                      <article class="ob3-metric green"><small>Requests</small><strong>2,062</strong><svg viewBox="0 0 100 28"><polyline points="0,24 10,20 20,23 30,15 40,21 52,18 63,20 72,10 82,15 91,5 100,2"/></svg></article>
+                      <article class="ob3-metric blue"><small>Tokens</small><strong>1.28M</strong><svg viewBox="0 0 100 28"><polyline points="0,24 10,17 20,22 30,13 41,19 52,12 62,17 72,5 83,10 92,2 100,5"/></svg></article>
+                      <article class="ob3-metric orange"><small>Cost</small><strong>$2.48</strong><svg viewBox="0 0 100 28"><polyline points="0,24 12,20 22,23 33,17 43,22 55,14 66,19 76,8 87,13 100,2"/></svg></article>
+                      <article class="ob3-metric red"><small>Errors</small><strong>54</strong><svg viewBox="0 0 100 28"><polyline points="0,23 11,20 22,23 32,16 42,21 54,17 64,22 76,14 86,18 94,3 100,7"/></svg></article>
+                    </div>
+                    <article class="ob3-provider-card">
+                      <h3>Requests by provider</h3>
+                      <div class="ob3-provider-content">
+                        <div class="ob3-donut" aria-label="Provider request distribution"><span>2,062<small>requests</small></span></div>
+                        <ul>
+                          <li><i class="anthropic"></i><span>Anthropic</span><b>45%</b></li>
+                          <li><i class="openai"></i><span>OpenAI</span><b>30%</b></li>
+                          <li><i class="google"></i><span>Google</span><b>15%</b></li>
+                          <li><i class="mistral"></i><span>Mistral AI</span><b>10%</b></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="ob3-detective" role="img" aria-label="A cheerful bowl of Noodles investigating gateway metrics with a magnifying glass">
+                    <img class="ob3-detective-base" src="static/noodles-observability-detective.png" alt="">
+                    <img class="ob3-detective-top" src="static/noodles-observability-detective.png" alt="" aria-hidden="true">
+                  </div>
+                  <p class="ob3-note">All <em>your</em> signals.<br>One clear view.</p>
+                </div>
+              </div>
+
+              <div class="ob3-bottom">
+                <section class="ob3-glance">
+                  <h3>At a glance</h3>
+                  <div class="ob3-glance-grid">
+                    <article class="purple"><span class="ob3-stat-icon">&#9685;</span><small>Avg Latency</small><strong>340ms</strong><em>&uarr; 8% <i>vs last 24h</i></em><svg viewBox="0 0 100 22"><polyline points="0,19 14,15 27,18 40,10 55,16 69,9 81,12 92,4 100,6"/></svg></article>
+                    <article class="green"><span class="ob3-stat-icon">&#36;</span><small>Total Requests</small><strong>2,062</strong><em>&uarr; 18% <i>vs last 24h</i></em><svg viewBox="0 0 100 22"><polyline points="0,19 12,18 25,10 38,16 50,11 63,14 76,7 88,10 100,2"/></svg></article>
+                    <article class="blue"><span class="ob3-stat-icon">&#8767;</span><small>Total Tokens</small><strong>1.28M</strong><em>&uarr; 12% <i>vs last 24h</i></em><svg viewBox="0 0 100 22"><polyline points="0,19 13,13 26,17 39,8 52,14 66,9 79,12 91,3 100,7"/></svg></article>
+                    <article class="orange"><span class="ob3-stat-icon">&#36;</span><small>Total Cost (24h)</small><strong>$2.48</strong><em>&uarr; 10% <i>vs last 24h</i></em><svg viewBox="0 0 100 22"><polyline points="0,19 14,16 27,10 41,17 54,9 68,13 81,7 91,10 100,2"/></svg></article>
+                  </div>
+                  <p>Metrics update in real time from your local database.</p>
+                </section>
+
+                <section class="ob3-live">
+                  <div class="ob3-live-head"><h3>Live requests</h3><span><i></i>Streaming</span></div>
+                  <div class="ob3-table-scroll">
+                    <table>
+                      <thead><tr><th>Time</th><th>Status</th><th>Model / Provider</th><th>Latency</th><th>Tokens</th><th>Cost</th><th>Retry / Error</th></tr></thead>
+                      <tbody>
+                        <tr><td>2:14:32 PM</td><td class="ok">&#10003; Success</td><td><strong>claude-3.5-sonnet</strong><small>Anthropic</small></td><td>388ms</td><td>1,250</td><td>$0.0021</td><td>&mdash;</td></tr>
+                        <tr><td>2:14:28 PM</td><td class="ok">&#10003; Success</td><td><strong>gpt-4o-mini</strong><small>OpenAI</small></td><td>412ms</td><td>980</td><td>$0.0009</td><td>&mdash;</td></tr>
+                        <tr><td>2:14:21 PM</td><td class="fallback">&#9679; Fallback</td><td><strong>gemini-1.5-pro</strong><small>Google</small></td><td>601ms</td><td>2,310</td><td>$0.0013</td><td>openai &rarr; gemini</td></tr>
+                        <tr><td>2:14:18 PM</td><td class="ok">&#10003; Success</td><td><strong>mistral-large</strong><small>Mistral AI</small></td><td>512ms</td><td>1,102</td><td>$0.0010</td><td>&mdash;</td></tr>
+                        <tr><td>2:14:11 PM</td><td class="rejected">&#9679; Rejected</td><td><strong>gpt-4o-mini</strong><small>OpenAI</small></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>rate limit</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+            </div>
+            <div class="observability-v2">
+              <div class="ov-hero">
+                <div class="ov-copy">
+                  <span class="kicker">Observability</span>
+                  <h2 class="ov-title">Every request.<br>Every detail.<br><span>Total clarity.</span></h2>
+                  <p>Noodles turns raw signals into clear insights so you can understand performance, errors, cost, and usage — all in one place.</p>
+                  <div class="ov-local"><span>♢</span><strong>100% local</strong><i></i>Your data never leaves your machine</div>
+                </div>
+
+                <img class="ov-workspace-art" src="static/observability-workspace.png" alt="Plant, steaming Noodles coffee cup, and open analytics notebook by a bright window">
+
+                <div class="ov-dashboard">
+                  <h3>Overview</h3>
+                  <div class="ov-metrics">
+                    <article><small>Requests</small><strong>2,062</strong><em>↑ 18%</em><svg viewBox="0 0 100 26"><polyline points="0,21 10,17 20,18 28,12 38,18 50,15 60,15 69,5 80,13 90,8 100,1"/></svg></article>
+                    <article><small>Latency (avg)</small><strong>340ms</strong><em>↑ 8%</em><svg viewBox="0 0 100 26"><polyline points="0,22 12,17 23,20 32,13 43,20 54,12 63,15 72,5 82,9 92,20 100,1"/></svg></article>
+                    <article><small>Tokens</small><strong>1.28M</strong><em>↑ 12%</em><svg viewBox="0 0 100 26"><polyline points="0,21 10,14 20,19 30,12 40,19 50,8 61,14 70,2 81,9 91,4 100,0"/></svg></article>
+                    <article><small>Errors</small><strong>54</strong><em>↑ 20%</em><svg viewBox="0 0 100 26"><polyline points="0,21 10,20 20,14 29,19 39,20 49,10 60,18 68,16 78,1 89,8 100,3"/></svg></article>
+                    <article><small>Cost (24h)</small><strong>$2.48</strong><em>↑ 10%</em><svg viewBox="0 0 100 26"><polyline points="0,21 10,17 20,21 30,13 41,21 52,12 61,16 70,5 82,10 91,2 100,8"/></svg></article>
+                  </div>
+                  <div class="ov-dashboard-lower">
+                    <div class="ov-providers">
+                      <h4>Top providers by requests</h4>
+                      <div><b>◉ Anthropic</b><span><i style="width:85%"></i></span><small>45%</small></div>
+                      <div><b>◉ OpenAI</b><span><i style="width:62%"></i></span><small>30%</small></div>
+                      <div><b>● Google</b><span><i style="width:34%"></i></span><small>15%</small></div>
+                      <div><b>◉ Mistral AI</b><span><i style="width:24%"></i></span><small>10%</small></div>
+                    </div>
+                    <div class="ov-alerts">
+                      <h4>✣ &nbsp; What's happening</h4>
+                      <p><span>♨</span>Fallback rate for Gemini increased after repeated 429s.<b>›</b></p>
+                      <p><span>◉</span>Latency p95 is 620ms, higher than usual<b>›</b></p>
+                      <p><span>◉</span>Token usage spiked in the last hour<b>›</b></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ov-capabilities">
+                <article><span class="ov-icon purple">◴</span><div><strong>Performance</strong><p>Track latency, retries and success rates</p></div><b>→</b></article>
+                <article><span class="ov-icon red">△</span><div><strong>Errors</strong><p>Spot failures fast and understand root cause</p></div><b>→</b></article>
+                <article><span class="ov-icon orange">＄</span><div><strong>Cost</strong><p>See where your spend is going</p></div><b>→</b></article>
+                <article><span class="ov-icon blue">▥</span><div><strong>Usage</strong><p>Analyze tokens, models and traffic patterns</p></div><b>→</b></article>
+                <article><span class="ov-icon green">▱</span><div><strong>Providers</strong><p>Compare providers and optimize routing</p></div><b>→</b></article>
+              </div>
+
+              <div class="ov-benefits">
+                <article><span>♧</span><strong>Real-time visibility</strong><p>Live metrics that help you act instantly.</p></article>
+                <article><span>▽</span><strong>Built for developers</strong><p>Clean data, simple views, zero noise.</p></article>
+                <article><span>▣</span><strong>Private by default</strong><p>Everything stays on your infrastructure.</p></article>
+                <article><span>♧</span><strong>Smart alerts</strong><p>Get notified when it actually matters.</p></article>
+                <article><span>☷</span><strong>Customizable</strong><p>Focus on the metrics that matter to you.</p></article>
+              </div>
+            </div>
+            <div class="ob-layout">
+              <div class="ob-copy">
+                <span class="kicker">Observability</span>
+                <h2 class="ob-title">Every request.<br>Every detail.<br><span class="accent">Powered by Noodles.</span></h2>
+                <p class="f-copy">Noodles observes every request through the gateway — provider, latency, retries, and cost.</p>
+              </div>
+              <div class="rq-diagram">
+                <div class="rq-node">
+                  <span class="rq-node-label">Your app</span>
+                  <span class="rq-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 12l5 8"></path><path d="M16 4l5 8-5 8"></path></svg></span>
+                  <span class="rq-node-desc">Sends a request</span>
+                </div>
+                <div class="rq-connector"></div>
+                <div class="rq-gateway">
+                  <span class="rq-gateway-badge">✦ Noodles Gateway</span>
+                  <svg class="rq-gateway-logo" viewBox="0 0 235 150" aria-hidden="true"><g fill="none" stroke="#df0808" stroke-linecap="round" stroke-linejoin="round"><path d="M22 89V44c0-21 12-32 27-32 14 0 22 10 29 26l25 57c7 16 17 24 31 24 18 0 28-12 28-31V58" stroke-width="10"></path><path d="M37 101V51c0-13 5-21 13-21 7 0 11 6 16 17l24 55c9 21 24 32 44 32 28 0 45-18 45-46V55" stroke-width="8"></path></g></svg>
+                  <div class="rq-verbs">
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.3 10.7l7.4-4.4"></path><path d="M8.3 13.3l7.4 4.4"></path></svg></span>Route</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path></svg></span>Protect</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15 6.7L3 16"></path><path d="M3 12a9 9 0 0115-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M3 21v-5h5"></path></svg></span>Retry</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10l6 6-6 6H4"></path></svg></span>Fallback</div>
+                    <div class="rq-verb"><span class="rq-verb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M12 20V4"></path><path d="M20 20v-7"></path></svg></span>Track</div>
+                  </div>
+                </div>
+                <div class="rq-connector"></div>
+                <div class="rq-node rq-models">
+                  <span class="rq-node-label">Any model</span>
+                  <div class="ob-provider-icons">
+                    <span class="ob-pi ob-pi-openai" title="OpenAI">O</span>
+                    <span class="ob-pi ob-pi-claude" title="Claude">C</span>
+                    <span class="ob-pi ob-pi-gemini" title="Gemini">G</span>
+                    <span class="ob-pi ob-pi-more" title="More providers">···</span>
+                  </div>
+                </div>
+              </div>
+              <p class="ob-caption">Everything in one place. Real time.</p>
+            </div>
+
+            <div class="ob-glance">
+              <h4 class="ob-glance-title">Real-time at a glance</h4>
+              <div class="ob-stats">
+                <div class="ob-stat">
+                  <span class="ob-stat-icon ob-stat-icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>
+                  <p class="ob-stat-label">Avg Latency</p>
+                  <p class="ob-stat-num">340ms</p>
+                  <p class="ob-stat-delta">↑ 8% vs last 24h</p>
+                </div>
+                <div class="ob-stat">
+                  <span class="ob-stat-icon ob-stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M12 20V4"></path><path d="M20 20v-7"></path></svg></span>
+                  <p class="ob-stat-label">Total Requests</p>
+                  <p class="ob-stat-num">2,062</p>
+                  <p class="ob-stat-delta">↑ 18% vs last 24h</p>
+                </div>
+                <div class="ob-stat">
+                  <span class="ob-stat-icon ob-stat-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"></path></svg></span>
+                  <p class="ob-stat-label">Total Tokens</p>
+                  <p class="ob-stat-num">1.28M</p>
+                  <p class="ob-stat-delta">↑ 12% vs last 24h</p>
+                </div>
+                <div class="ob-stat">
+                  <span class="ob-stat-icon ob-stat-icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M16.5 6.5c0-1.7-2-2.5-4.5-2.5s-4.5 1-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1-4.5-2.7"></path></svg></span>
+                  <p class="ob-stat-label">Total Cost (24h)</p>
+                  <p class="ob-stat-num">$2.48</p>
+                  <p class="ob-stat-delta">↑ 10% vs last 24h</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ob-live">
+              <div class="ob-live-head">
+                <h4><span class="live-dot"></span>Live requests <span class="ob-live-streaming">Streaming</span></h4>
+              </div>
+              <table class="ob-table">
+                <thead>
+                  <tr><th>Time</th><th>Status</th><th>Model / Provider</th><th>Latency</th><th>Tokens</th><th>Cost</th><th>Retry / Fallback</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2:14:32 PM</td><td class="ob-status ob-status-ok">✓ Success</td>
+                    <td><strong>claude-3-5-sonnet</strong><br><span class="ob-provider">Anthropic</span></td>
+                    <td>388ms</td><td>1,250</td><td>$0.0021</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td>2:14:21 PM</td><td class="ob-status ob-status-fallback">● Fallback</td>
+                    <td><strong>gemini-1.5-pro</strong><br><span class="ob-provider">Google</span></td>
+                    <td>601ms</td><td>2,310</td><td>$0.0013</td><td>openai → gemini</td>
+                  </tr>
+                  <tr>
+                    <td>2:14:11 PM</td><td class="ob-status ob-status-rejected">● Rejected</td>
+                    <td><strong>gpt-4o-mini</strong><br><span class="ob-provider">OpenAI</span></td>
+                    <td>—</td><td>—</td><td>—</td><td>rate limit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 — Roadmap -->
+      <div class="slide" data-slide-index="4">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="roadmap-wrap" id="roadmap">
+            <div class="rm-head">
+              <div>
+                <span class="kicker">Roadmap</span>
+                <h2 class="f-title" style="font-size:32px;margin-bottom:8px;">What's next</h2>
+                <p class="roadmap-lede">Vote on what to build first — this shapes the roadmap, not the price. Everything below is not built yet.</p>
+              </div>
+            </div>
+
+            <div class="rm-grid">
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 12l4-3"></path><path d="M8 12h.01"></path><path d="M12 7v.01"></path><path d="M16 12h.01"></path></svg></span>
+                <h3 class="rm-title">Adaptive rate limiting</h3>
+                <p class="rm-desc">Thresholds that auto-tune from observed traffic instead of fixed numbers you set once.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Rate limiting</span><span class="tag tag-outline">Performance</span></div>
+                <button type="button" class="rm-vote" data-feature="adaptive_limits" data-label="Adaptive Rate Limiting" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.3 10.7l7.4-4.4"></path><path d="M8.3 13.3l7.4 4.4"></path></svg></span>
+                <h3 class="rm-title">AI-driven routing</h3>
+                <p class="rm-desc">Let the runtime agent make live routing calls, not just explain the ones it already made.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Routing</span><span class="tag tag-outline">Agents</span></div>
+                <button type="button" class="rm-vote" data-feature="ai_routing" data-label="AI-Driven Routing" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M16.5 6.5c0-1.7-2-2.5-4.5-2.5s-4.5 1-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1-4.5-2.7"></path></svg></span>
+                <h3 class="rm-title">Automated cost optimization</h3>
+                <p class="rm-desc">Agent-recommended model swaps you simulate and approve — never applied silently.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Cost</span><span class="tag tag-outline">Performance</span></div>
+                <button type="button" class="rm-vote" data-feature="cost_optimizer" data-label="Automated Cost Optimization" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"></rect><rect x="3" y="10" width="18" height="4" rx="1"></rect><rect x="3" y="16" width="18" height="4" rx="1"></rect></svg></span>
+                <h3 class="rm-title">Request batching</h3>
+                <p class="rm-desc">Group compatible requests to cut per-call overhead and cost.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Performance</span><span class="tag tag-outline">Cost</span></div>
+                <button type="button" class="rm-vote" data-feature="request_batching" data-label="Request Batching" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15 6.7L3 16"></path><path d="M3 12a9 9 0 0115-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M3 21v-5h5"></path></svg></span>
+                <h3 class="rm-title">Prompt caching</h3>
+                <p class="rm-desc">Reuse cached completions for repeated prompts across providers.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Performance</span><span class="tag tag-outline">Agents</span></div>
+                <button type="button" class="rm-vote" data-feature="prompt_caching" data-label="Prompt Caching" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 10-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 005.6-5.6l-2.3 2.3-2.5-.5-.5-2.5 2.3-2.3z"></path></svg></span>
+                <h3 class="rm-title">Native tool-calling</h3>
+                <p class="rm-desc">Structured function calls routed and logged the same way as any other request.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Agents</span><span class="tag tag-outline">Observability</span></div>
+                <button type="button" class="rm-vote" data-feature="native_tool_calling" data-label="Native Tool-Calling" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 12l5 8"></path><path d="M16 4l5 8-5 8"></path></svg></span>
+                <h3 class="rm-title">Structured output routing</h3>
+                <p class="rm-desc">Route by schema, not just by model or provider.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Agents</span><span class="tag tag-outline">Routing</span></div>
+                <button type="button" class="rm-vote" data-feature="structured_output_routing" data-label="Structured Output Routing" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></span>
+                <h3 class="rm-title">Multi-model ensembles</h3>
+                <p class="rm-desc">Combine responses from multiple providers into one answer.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Agents</span><span class="tag tag-outline">Quality</span></div>
+                <button type="button" class="rm-vote" data-feature="multi_model_ensembles" data-label="Multi-Model Ensembles" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path></svg></span>
+                <h3 class="rm-title">Audit &amp; compliance logs</h3>
+                <p class="rm-desc">Exportable, tamper-evident logs for regulated environments.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Security</span><span class="tag tag-outline">Compliance</span></div>
+                <button type="button" class="rm-vote" data-feature="audit_compliance_logs" data-label="Audit &amp; Compliance Logs" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+              <div class="rm-card">
+                <span class="rm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"></path><path d="M15 2v6"></path><path d="M6 8h12v3a6 6 0 01-12 0V8z"></path><path d="M12 17v5"></path></svg></span>
+                <h3 class="rm-title">Custom provider adapters</h3>
+                <p class="rm-desc">Bring your own inference endpoint through the same gateway interface.</p>
+                <div class="rm-tags"><span class="tag tag-outline">Routing</span><span class="tag tag-outline">Agents</span></div>
+                <button type="button" class="rm-vote" data-feature="custom_provider_adapters" data-label="Custom Provider Adapters" onclick="voteInterest(this)">
+                  <svg class="rm-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 5a5 5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"></path></svg>
+                  <span class="cnt">0</span>&nbsp;interested
+                </button>
+              </div>
+            </div>
+
+            <div class="rm-banner">
+              <div class="rm-banner-bowl"><img src="static/noodles-bowl-hero-original.png" alt="A Noodles bowl connected to OpenAI, Claude, Gemini, Mistral, Llama, and other models"></div>
+              <div class="rm-banner-copy">
+                <h3>Don't see what you need?</h3>
+                <p>Tell us what would make Noodles better.</p>
+                <a class="btn btn-primary" href="https://github.com/Supriyas-git/Noodles/issues/new" data-track="github_click">Suggest a feature <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="rm-banner-nodes">
+                <span class="rm-node rm-openai" aria-label="OpenAI" title="OpenAI"><svg viewBox="0 0 32 32"><path d="M16 5c4-3 9 0 8.5 5 4 2 4.3 8 .3 10.2.2 4.8-5 7.5-8.8 4.7-3.8 2.8-9-.1-8.8-4.7-4-2.2-3.7-8.2.3-10.2C7 5 12 2 16 5z"/><path d="M10 12l6-3.5 6 3.5v7L16 22.5 10 19z"/></svg></span>
+                <span class="rm-node rm-gemini" aria-label="Gemini" title="Gemini"><svg viewBox="0 0 32 32"><path d="M16 3c1.5 8.3 4.7 11.5 13 13-8.3 1.5-11.5 4.7-13 13-1.5-8.3-4.7-11.5-13-13C11.3 14.5 14.5 11.3 16 3z"/></svg></span>
+                <span class="rm-node rm-claude" aria-label="Claude" title="Claude"><svg viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2M10.8 4.3l10.4 23.4M27.7 10.8L4.3 21.2M21.2 4.3L10.8 27.7M4.3 10.8l23.4 10.4"/></svg></span>
+                <span class="rm-node rm-llama" aria-label="Llama" title="Llama"><svg viewBox="0 0 32 32"><path d="M4 20c2-8 6-11 10-4l4 7c3 5 7 2 10-7M4 20c3 6 7 5 10 0l4-7c3-5 7-4 10 3"/></svg></span>
+                <span class="rm-node rm-mistral" aria-label="Mistral" title="Mistral"><svg viewBox="0 0 32 32"><path d="M5 7h5v5h4v4h4v-4h4V7h5v18h-6v-6h-3v5h-4v-5h-3v6H5z"/></svg></span>
+                <span class="rm-node rm-other" aria-label="Other models" title="Other models"><svg viewBox="0 0 32 32"><path d="M8 8l8 8 8-8M16 16v9M8 8h.01M24 8h.01M16 25h.01"/><circle cx="8" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="16" cy="25" r="3"/></svg></span>
+              </div>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- Slide 5 — Get started -->
+      <div class="slide flush-bottom" data-slide-index="5">
+        <div class="slide-fit">
+        <div class="wrap">
+          <section class="start-wrap start-v2" id="get-started">
+            <header class="gs-header">
+              <span class="kicker">60-second start</span>
+              <h2>Start building.<br><span>Stay in control.</span></h2>
+              <p>One local gateway for every model—routing, retries, fallback, budgets, and observability included.</p>
+            </header>
+
+            <div class="gs-card">
+              <div class="gs-steps">
+                <div class="gs-step is-active"><span>01</span><div><strong>Install Noodles</strong><p>Add the gateway to your Python project.</p></div></div>
+                <div class="gs-step"><span>02</span><div><strong>Keep your provider keys</strong><p>Your credentials stay on your machine.</p></div></div>
+                <div class="gs-step"><span>03</span><div><strong>Send one protected call</strong><p>Retries, fallback, and telemetry work immediately.</p></div></div>
+                <div class="gs-actions">
+                  <a class="btn btn-primary" href="https://github.com/Supriyas-git/Noodles" data-track="github_click">View on GitHub <span>→</span></a>
+                  <a class="btn btn-secondary" href="https://github.com/Supriyas-git/Noodles#readme" data-track="docs_click">Read docs</a>
+                </div>
+              </div>
+
+              <div class="gs-terminal">
+                <div class="gs-terminal-bar"><span><i></i><i></i><i></i></span><b>quickstart.py</b><em>Python</em></div>
+                <div class="gs-command"><small>INSTALL</small><code><b>$</b> pip install llm-gateway</code></div>
+                <pre><code><span class="kw">from</span> gateway <span class="kw">import</span> Gateway
+
+gw = Gateway()
+response = <span class="kw">await</span> gw.chat(
+    provider=<span class="str">"openai"</span>,
+    model=<span class="str">"gpt-4o-mini"</span>,
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>,
+               <span class="str">"content"</span>: <span class="str">"Hello"</span>}],
+    fallback=[(<span class="str">"gemini"</span>, <span class="str">"gemini-1.5-pro"</span>)]
+)</code></pre>
+                <div class="gs-success"><span>●</span> Gateway ready <b>200 OK</b></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="close">
+          <div class="wrap">
+            <h3><span class="line">Untangle your AI stack.</span><span class="line">Ship your first request today.</span></h3>
+            <div class="row">
+              <a class="btn btn-ghost" href="https://github.com/Supriyas-git/Noodles" data-track="github_click">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="slide-controls">
+    <div class="slide-dots" id="slide-dots">
+      <button class="slide-dot" type="button" aria-label="Go to part 1"></button>
+      <button class="slide-dot" type="button" aria-label="Go to part 2"></button>
+      <button class="slide-dot" type="button" aria-label="Go to part 3"></button>
+      <button class="slide-dot" type="button" aria-label="Go to part 4"></button>
+      <button class="slide-dot" type="button" aria-label="Go to part 5"></button>
+      <button class="slide-dot" type="button" aria-label="Go to part 6"></button>
+    </div>
+  </div>
+
+  <button class="slide-arrow left" id="slide-prev" type="button" aria-label="Previous part">←</button>
+  <button class="slide-arrow right" id="slide-next" type="button" aria-label="Next part">→</button>
+</div>
+
+<div class="wrap">
+  <footer class="site-footer">
+    <span class="footer-lockup">
+      <svg class="footer-n" viewBox="0 0 235 150" aria-hidden="true">
+        <g fill="none" stroke="#df0808" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 89V44c0-21 12-32 27-32 14 0 22 10 29 26l25 57c7 16 17 24 31 24 18 0 28-12 28-31V58" stroke-width="10"></path>
+          <path d="M37 101V51c0-13 5-21 13-21 7 0 11 6 16 17l24 55c9 21 24 32 44 32 28 0 45-18 45-46V55" stroke-width="8"></path>
+        </g>
+      </svg>
+      <span class="footer-tagline">Untangle your <em>AI</em> stack.</span>
+    </span>
+    <span class="footer-links">
+      <a href="https://github.com/Supriyas-git/Noodles#readme" data-track="docs_click">Docs</a>
+      <a href="https://github.com/Supriyas-git/Noodles" data-track="github_click">GitHub</a>
+    </span>
+  </footer>
+</div>
+
+<div id="interest-modal">
+  <div class="dialog">
+    <h3 class="dialog-title">Early access interest</h3>
+    <p class="dialog-body">You're interested in <strong id="interest-feature-label"></strong>. Optionally leave your email for updates — no spam.</p>
+    <div class="field">
+      <label for="interest-email">Email (optional)</label>
+      <input class="input" type="email" id="interest-email" placeholder="you@company.com" autocomplete="email">
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" id="interest-close">Cancel</button>
+      <button class="btn btn-secondary" id="interest-skip">Skip email</button>
+      <button class="btn btn-primary" id="interest-submit">Submit</button>
+    </div>
+    <p class="dialog-body" style="font-size:11px;opacity:.7;margin-top:8px">Email is optional and only used for feature updates you explicitly request. We never collect prompts or API keys.</p>
+  </div>
+</div>
+
+<script src="static/analytics.js"></script>
+<script src="static/interest.js"></script>
+<script src="static/slideshow.js?v=5"></script>
+<script src="static/fit.js?v=2"></script>
+</body>
+</html>

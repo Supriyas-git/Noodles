@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-labelledby="title desc">
+  <title id="title">Noodles</title><desc id="desc">Red flowing noodle monogram followed by Noodles.</desc>
+  <g fill="none" stroke="#df0808" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 89V44c0-21 12-32 27-32 14 0 22 10 29 26l25 57c7 16 17 24 31 24 18 0 28-12 28-31V58" stroke-width="10"/>
+    <path d="M37 101V51c0-13 5-21 13-21 7 0 11 6 16 17l24 55c9 21 24 32 44 32 28 0 45-18 45-46V55" stroke-width="8"/>
+    <path d="M148 51l72-20M149 42l68-19" stroke-width="6"/>
+    <path d="M153 42c7 13 7 47 1 72M163 39c7 14 8 53 1 79M173 36c8 17 10 64 2 88" stroke-width="5"/>
+  </g>
+  <text x="202" y="112" fill="#171717" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="500" letter-spacing="-5">oodles</text>
+</svg>
