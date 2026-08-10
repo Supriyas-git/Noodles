@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="static/noodles-logo.svg" alt="Noodles logo" width="520">
-</p>
-
-<p align="center">
-  <strong>Untangle your AI stack.</strong>
+  <img src="static/noodles-logo-tagline.png" alt="Noodles - Untangle your AI stack" width="720">
 </p>
 
 # Noodles - Frontend Showcase
